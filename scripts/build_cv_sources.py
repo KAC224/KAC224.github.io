@@ -33,6 +33,10 @@ links={
 def hyperlink_runs(doc):
  # Keep the original font, emphasis and size, with blue text for every link.
  for p in doc.paragraphs:
+  if 'Research Assistant' in p.text and any(lab in p.text for lab in ('CHASE Lab', 'SysNet Lab')):
+   for run in p.runs:
+    if 'Research Assistant' in run.text:
+     run.text=run.text.replace('Research Assistant', 'Researcher')
   for label,url in links.items():
    for r in list(p._p.findall(qn('w:r'))):
     text=''.join(t.text or '' for t in r.findall(qn('w:t')))

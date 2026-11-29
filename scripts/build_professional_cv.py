@@ -23,6 +23,33 @@ def raw_bytes(value):
     return bytes(value)
 
 
+def update_research_titles(page):
+    """Update the two role titles while retaining the original font and dates."""
+    stream = page.get_contents()
+    old = b"Research Assistant"
+    for args, op in stream.operations:
+        if op != b"TJ":
+            continue
+        items = args[0]
+        text = b"".join(raw_bytes(item) for item in items
+                        if isinstance(item, (TextStringObject, ByteStringObject)))
+        if not text.startswith(old + b", "):
+            continue
+        remaining = len(old)
+        updated = [ByteStringObject(b"Researcher")]
+        for item in items:
+            if isinstance(item, (TextStringObject, ByteStringObject)):
+                data = raw_bytes(item)
+                skipped = min(remaining, len(data))
+                remaining -= skipped
+                if data[skipped:]:
+                    updated.append(ByteStringObject(data[skipped:]))
+            elif remaining == 0:
+                updated.append(item)
+        args[0] = ArrayObject(updated)
+    page.replace_contents(stream)
+
+
 def color_links(page, labels):
     """Split text drawing arrays only at color boundaries, retaining kerning."""
     stream = page.get_contents()
@@ -107,6 +134,7 @@ def main():
     writer = PdfWriter()
     for source_page in reader.pages:
         page = writer.add_page(source_page)
+        update_research_titles(page)
         color_links(page, links)
     with tempfile.TemporaryDirectory(prefix="professional-cv-") as folder:
         colored = Path(folder) / "colored.pdf"
