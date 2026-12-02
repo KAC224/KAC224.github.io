@@ -89,8 +89,8 @@ html[data-theme="dark"] .hero-name span { color: #d2adff; text-shadow: 2px 2px 0
 .portrait-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; background: var(--blue); color: var(--bar-ink); font: 9px/1.5 var(--font-pixel); border-bottom: 3px solid var(--edge); box-shadow: inset 2px 2px 0 #e3ebff; }
 .window-controls { display: flex; gap: 4px; }
 .window-controls i { width: 12px; height: 12px; display: block; border: 2px solid var(--edge); box-shadow: inset 1px 1px 0 #fff; }
-.hero-photo { position: relative; height: 280px; overflow: hidden; display: grid; place-items: center; background: var(--panel); }
-.portrait-avatar { display: block; width: 200px; height: 200px; image-rendering: pixelated; }
+.hero-photo { position: relative; height: 360px; overflow: hidden; display: grid; place-items: center; background: var(--panel); }
+.portrait-avatar { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; max-width: none; transform: translate(-50%, -54%); image-rendering: pixelated; }
 .avatar-star { position: absolute; font: 18px/1 monospace; color: #8977af; }
 .avatar-star-one { top: 32px; left: 28px; }
 .avatar-star-two { right: 28px; bottom: 45px; color: #b14b91; }
@@ -173,7 +173,6 @@ main { max-width: var(--max); width: calc(100% - 60px); margin: 64px auto 100px;
   .hero-inner { gap: 28px; grid-template-columns: 1.3fr 1fr; }
   .hero-text { padding-inline: 24px; }
   .hero-eyebrow { margin-inline: -24px; font-size: 9px; }
-  .hero-photo { height: 260px; }
   .portrait-titlebar { font-size: 8px; }
   .window-controls i { width: 10px; height: 10px; }
   .hero-name { font-size: 32px; }
@@ -188,7 +187,6 @@ main { max-width: var(--max); width: calc(100% - 60px); margin: 64px auto 100px;
   .hero-tagline { font-size: 22px; }
   .hero-intro { font-size: 20px; }
   .hero-portrait { padding-top: 0; width: 270px; max-width: 90%; justify-self: center; }
-  .hero-photo { height: 260px; }
   .portrait-titlebar { font-size: 8px; }
   .sparkle-one { top: -12px; }
   .theme-toggle { top: 20px; right: 24px; width: 36px; height: 36px; }
